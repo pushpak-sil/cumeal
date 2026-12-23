@@ -1,4 +1,4 @@
-const VERSION = '387577f6cc5eab25';
+const VERSION = '4c13eba2bbaeb8d0';
 const FILES = ["./app.js", "./app.webmanifest", "./assets/boy.png", "./assets/breakfast.png", "./assets/card_back.png", "./assets/dinner.png", "./assets/dinnersouth.png", "./assets/girl.png", "./assets/img1.png", "./assets/img10.png", "./assets/img11.png", "./assets/img12.png", "./assets/img13.png", "./assets/img14.png", "./assets/img15.png", "./assets/img16.png", "./assets/img17.png", "./assets/img18.png", "./assets/img19.png", "./assets/img2.png", "./assets/img20.png", "./assets/img3.png", "./assets/img4.png", "./assets/img5.png", "./assets/img6.png", "./assets/img7.png", "./assets/img8.png", "./assets/img9.png", "./assets/lunch.png", "./assets/mark.png", "./assets/time.png", "./icon-180.png", "./icon-192.png", "./icon-512.png", "./", "./style.css"];
 // Let an update activate when the previous app windows close.
 const prefix = 'cumeal:' + self.registration.scope + ':';

@@ -89,6 +89,37 @@ function turn(state, action) {
 module.exports = { newGame, turn };
 
 return module.exports; })();
+const { mascotReaction } = (() => { const module = {};
+function mascotReaction(entry, todayKey, meals) {
+  const { day, data, status } = entry;
+  const label = day.key === todayKey ? "Today’s" : "Tomorrow’s";
+  if (status === 'loading') {
+    return { mood:'curious', text:'Sniffing out ' + label.toLowerCase() + ' menu…' };
+  }
+  if (status === 'empty' || status === 'error') {
+    return { mood:'curious', text:'No menu yet? I’ll keep my nose on it!' };
+  }
+  if (status === 'saved') {
+    return { mood:'snoozy', text:'I’ll keep this menu safe till the next meal.' };
+  }
+  if (status !== 'live' || !data) {
+    return { mood:'curious', text:'I wonder what’s cooking today!' };
+  }
+  const treats = Object.entries(data).find(([, food]) =>
+    /(?:gulab jamun|shahi tukda|rabri|halwa|jalebi|kheer|rasmalai|ice ?cream|brownie|cake|laddu|ladoo)/i.test(food));
+  const firstDish = meals.map(([key]) => data[key]).find(food =>
+    typeof food === 'string' && food.trim() && !/^regular menu$/i.test(food.trim()));
+  if (treats) return { mood:'happy', text:'A sweet treat! My tail won’t stop wagging!' };
+  if (firstDish) {
+    const dish = firstDish.split(/[,;(]/,1)[0].trim().slice(0,28).replace(/[.!?]+$/,'');
+    return { mood:'happy', text:label + ' menu has ' + dish + '? Two paws up!' };
+  }
+  return { mood:'happy', text:label + ' menu is here. Let’s find a favourite!' };
+}
+
+module.exports = { mascotReaction };
+
+return module.exports; })();
 const { whatsappLink } = (() => { const module = {};
 function whatsappLink({day, data, status}, todayKey, meals) {
   if (day.key !== todayKey || !data || !['live','saved'].includes(status)) return '';
@@ -134,6 +165,9 @@ let lastCheck = 0;
 const switches = document.querySelectorAll('.switch button');
 function renderMenu() {
   const { day, status, data } = days[selected];
+  const reaction = mascotReaction(days[selected], campusDay(Date.now()).key, meals);
+  $('mascot').dataset.mood = reaction.mood;
+  $('mascot-line').textContent = reaction.text;
   const share = $('share');
   const link = whatsappLink(days[selected], campusDay(Date.now()).key, meals);
   share.hidden = !link;
