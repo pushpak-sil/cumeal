@@ -1,3 +1,6 @@
+#share:not([hidden]) { display:flex; align-items:center; justify-content:center; gap:8px; min-height:46px; margin-bottom:14px; padding:10px; border-radius:14px; background:#def3e4; color:#145b38; font-size:.91rem; font-weight:600; text-decoration:none; }
+#share svg { flex:none; width:21px; height:21px; }
+#share:active { background:#c9ead4; }
 * { box-sizing: border-box; }
 :root { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; --ink:#203b30; --green:#205943; --muted:#58665e; --line:#e6e5d9; color:var(--ink); background:#faf8ef; }
 body { margin:auto; max-width:850px; padding:calc(env(safe-area-inset-top) + 12px) max(16px, env(safe-area-inset-right)) calc(112px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }

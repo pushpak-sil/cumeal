@@ -89,6 +89,19 @@ function turn(state, action) {
 module.exports = { newGame, turn };
 
 return module.exports; })();
+const { whatsappLink } = (() => { const module = {};
+function whatsappLink({day, data, status}, todayKey, meals) {
+  if (day.key !== todayKey || !data || !['live','saved'].includes(status)) return '';
+  const sections = meals.map(([field, label, , slot]) =>
+    '*' + label + '* · ' + day.times[slot] + '\n' + (data[field] || 'Not listed'));
+  const title = '*CuMeal · CU mess menu*\n' + day.title + ' ' + day.key.slice(0,4) + ' (IST)';
+  const saved = status === 'saved' ? '\nSaved copy · Menu may have changed' : '';
+  const message = [title + saved, ...sections, 'Holidays follow weekend hours.'].join('\n\n');
+  return 'https://wa.me/?text=' + encodeURIComponent(message);
+}
+module.exports = { whatsappLink };
+
+return module.exports; })();
 const $ = id => document.getElementById(id);
 const meals = [
   ['breakfast','Breakfast','breakfast',0],
@@ -121,6 +134,11 @@ let lastCheck = 0;
 const switches = document.querySelectorAll('.switch button');
 function renderMenu() {
   const { day, status, data } = days[selected];
+  const share = $('share');
+  const link = whatsappLink(days[selected], campusDay(Date.now()).key, meals);
+  share.hidden = !link;
+  if (link) share.href = link;
+  else share.removeAttribute('href');
   $('date').textContent = day.title;
   $('refresh').dataset.status = status;
   $('refresh').disabled = status === 'loading';
@@ -179,6 +197,13 @@ switches.forEach((button, i) => button.onclick = () => {
   sync();
   renderMenu();
 });
+$('share').onclick = event => {
+  // The campus date can change between the last render and a tap.
+  if (days[selected].day.key !== campusDay(Date.now()).key) {
+    event.preventDefault();
+    sync(true);
+  }
+};
 $('refresh').onclick = () => sync(true);
 window.addEventListener('online', () => sync(true));
 window.addEventListener('offline', () => sync(true));
