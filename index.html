@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#faf8ef">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="CuMeal">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <title>CuMeal · CU mess menu</title>
+  <link rel="manifest" href="./app.webmanifest">
+  <link rel="apple-touch-icon" href="./icon-180.png">
+  <link rel="icon" href="./icon-192.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="./assets/mark.png" alt="" width="42" height="40">CuMeal</div>
+    <button id="help" aria-label="Install and app info">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M11 11h1v5m-1 0h2M12 7.5v.2"/></svg>
+    </button>
+  </header>
+  <main>
+    <noscript>Enable JavaScript in Safari to see the menu.</noscript>
+    <section id="menu">
+      <div class="switch" role="group" aria-label="Menu day">
+        <button aria-pressed="true">Today</button><button aria-pressed="false">Tomorrow</button>
+      </div>
+      <div class="row date">
+        <h1 id="date"></h1>
+        <button id="refresh" aria-label="Refresh menu">
+          <span id="state" role="status">Checking</span>
+          <svg viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-1 6m1-12v6h-6"/></svg>
+        </button>
+      </div>
+      <p id="note" hidden></p>
+      <div id="meals"></div>
+      <p class="fine">Campus time (IST) · Holidays follow weekend hours</p>
+    </section>
+    <section id="timings" hidden>
+      <h1>Mess timings</h1>
+      <p>Chandigarh University · All times in IST</p>
+      <div id="schedule"></div>
+    </section>
+    <section id="game" hidden>
+      <h1>Memory match</h1>
+      <p id="score" role="status"></p>
+      <div id="board"></div>
+      <div class="row"><button id="hint">Show hint</button><button class="primary" id="restart">Restart game</button></div>
+    </section>
+  </main>
+  <nav aria-label="Main">
+    <button aria-controls="menu" aria-current="page"><svg viewBox="0 0 24 24"><path d="M2 17h20M4 17a8 8 0 0 1 16 0M12 9V5m-2 0h4M5 20h14"/></svg>Menu</button>
+    <button aria-controls="timings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>Timings</button>
+    <button aria-controls="game"><svg viewBox="0 0 24 24"><rect x="8" y="4" width="13" height="16" rx="3"/><path d="M5 17 3 6a2 2 0 0 1 2-2m9.5 5.5 2 2.5-2 2.5-2-2.5z"/></svg>Play</button>
+  </nav>
+  <dialog aria-labelledby="about">
+    <h2 id="about">CuMeal for iPhone</h2>
+    <div id="install">
+      <ol><li>Open this page in Safari.</li><li>Tap <b>Share</b>, then <b>Add to Home Screen</b>. Look under More if needed.</li><li>Keep <b>Open as Web App</b> on if shown. Tap <b>Add</b>.</li></ol>
+      <p>Launch from the Home Screen once while online to save the app and available menus.</p>
+    </div>
+    <p id="offline" role="status"></p>
+    <p class="fine">Independent web port of CuMeal. Menu data and artwork come from CuMeal. Availability depends on the campus feed.</p>
+    <form method="dialog"><button class="primary">Done</button></form>
+  </dialog>
+</body>
+</html>
